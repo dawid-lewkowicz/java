@@ -1,3 +1,4 @@
+package com.testy;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
@@ -6,25 +7,26 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-class BoatTest {
+class CarTest {
+    // przechowalnia wiadomości
     private final ByteArrayOutputStream outContent = new ByteArrayOutputStream();
     private final PrintStream originalOut = System.out;
 
     @BeforeEach
     public void setUpStreams() {
-        System.setOut(new PrintStream(outContent));
+        System.setOut(new PrintStream(outContent)); // przekierowanie wyjścia
     }
 
     @AfterEach
     public void restoreStreams() {
-        System.setOut(originalOut);
+        System.setOut(originalOut); // przywracanie normalnej konsoli
     }
 
     @Test
     public void testCarDrives() {
-        Boat boat = new Boat();
-        boat.swim();
+        Car car = new Car();
+        car.drive();
 
-        assertEquals("swimming", outContent.toString().trim()); 
+        assertEquals("driving", outContent.toString().trim()); 
     }
 }

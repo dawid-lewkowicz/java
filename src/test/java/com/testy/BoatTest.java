@@ -1,11 +1,13 @@
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.assertEquals;
+package com.testy;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
 
-class PlaneTest {
+import org.junit.jupiter.api.AfterEach;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+class BoatTest {
     private final ByteArrayOutputStream outContent = new ByteArrayOutputStream();
     private final PrintStream originalOut = System.out;
 
@@ -21,9 +23,9 @@ class PlaneTest {
 
     @Test
     public void testCarDrives() {
-        Plane plane = new Plane();
-        plane.fly();
+        Boat boat = new Boat();
+        boat.swim();
 
-        assertEquals("flying", outContent.toString().trim()); 
+        assertEquals("swimming", outContent.toString().trim()); 
     }
 }
